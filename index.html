@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chuanchuan Board</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <p class="eyebrow">Local Demo Whiteboard</p>
+          <h1>Chuanchuan Board</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="button button-secondary" id="newBoardBtn" type="button">新建</button>
+          <button class="button button-secondary" id="addFilesBtn" type="button">添加文件</button>
+          <button class="button button-secondary" id="addTextBtn" type="button">文本节点</button>
+          <button class="button button-secondary" id="importBtn" type="button">导入配置</button>
+          <button class="button button-secondary" id="exportBtn" type="button">导出配置</button>
+          <button class="button button-secondary" id="toggleThemeBtn" type="button">深色</button>
+          <button class="button button-secondary" id="toggleInspectorBtn" type="button">属性</button>
+        </div>
+      </header>
+
+      <main class="main-shell" id="mainShell">
+        <aside class="left-rail">
+          <button class="tool-button is-active" id="editModeBtn" data-mode="edit" type="button">
+            编辑
+          </button>
+          <button class="tool-button" id="presentationBtn" type="button">演示模式</button>
+        </aside>
+
+        <section class="workspace-shell">
+          <div class="workspace-hud">
+            <div class="hud-group">
+              <span class="hud-chip">拖入任意文件</span>
+              <span class="hud-chip">拖动节点右侧连线点</span>
+              <span class="hud-chip">框选多选</span>
+              <span class="hud-chip">背景拖拽平移</span>
+              <span class="hud-chip">滚轮缩放</span>
+            </div>
+            <div class="hud-group">
+              <span class="hud-chip" id="modeIndicator">当前模式：编辑</span>
+              <span class="hud-chip" id="missingIndicator">缺失文件：0</span>
+            </div>
+          </div>
+
+          <div class="workspace" id="workspace" tabindex="0" aria-label="白板画布">
+            <svg class="edge-layer" id="edgeLayer" aria-hidden="true"></svg>
+            <div class="node-layer" id="nodeLayer"></div>
+            <div class="selection-box" id="selectionBox"></div>
+
+            <div class="empty-state" id="emptyState">
+              <p class="empty-state-title">从桌面把文件拖进来</p>
+              <p class="empty-state-copy">
+                你可以拖入 PDF、Office、图片、视频、音频或任意其他文件，再把它们和文本节点连起来做演示。
+              </p>
+            </div>
+
+            <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+              <div class="drop-overlay-card">
+                <p>松开鼠标，把文件放进白板</p>
+              </div>
+            </div>
+
+            <div class="minimap" id="minimap" aria-label="白板小地图">
+              <div class="minimap-head">
+                <span>小地图</span>
+                <span id="minimapMeta">0 节点</span>
+              </div>
+              <div class="minimap-stage">
+                <div class="minimap-content" id="minimapContent"></div>
+                <div class="minimap-viewport" id="minimapViewport"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="panel-resizer" id="panelResizer" aria-label="调整右侧面板宽度" title="拖动调整右侧面板宽度"></div>
+
+        <aside class="sidepanel" id="sidepanel">
+          <div class="sidepanel-header">
+            <div>
+              <p class="sidepanel-eyebrow">Preview & Inspector</p>
+              <h2 id="sidepanelTitle">未选择对象</h2>
+            </div>
+            <button class="button button-secondary button-compact" id="togglePreviewBtn" type="button">
+              预览开
+            </button>
+          </div>
+
+          <div class="sidepanel-body" id="sidepanelBody"></div>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <div class="status-cluster">
+          <span class="status-pill" id="selectionStatus">未选中</span>
+          <span class="status-pill" id="boardStatus">0 个节点 · 0 条连线</span>
+          <span class="status-pill" id="zoomStatus">100%</span>
+        </div>
+        <div class="status-cluster">
+          <span class="status-pill" id="saveStatus">尚未保存</span>
+          <span class="status-pill" id="hintStatus">按 T 创建文本节点</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="presentation-overlay" id="presentationOverlay" aria-hidden="true">
+      <div class="presentation-hit-area"></div>
+      <button class="presentation-exit" id="presentationExitBtn" type="button">退出演示</button>
+    </div>
+
+    <input id="configInput" type="file" accept="application/json,.json" hidden />
+    <input id="assetInput" type="file" hidden />
+
+    <!-- 属性弹窗 -->
+    <div class="property-modal" id="propertyModal" aria-hidden="true">
+      <div class="property-modal-backdrop"></div>
+      <div class="property-modal-content">
+        <div class="property-modal-header">
+          <h3 id="propertyModalTitle">卡片属性</h3>
+          <button class="button button-secondary button-compact" id="propertyModalClose" type="button">关闭</button>
+        </div>
+        <div class="property-modal-body" id="propertyModalBody"></div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
